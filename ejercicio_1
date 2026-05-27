@@ -1,0 +1,60 @@
+verificacion_edad = True 
+
+#VERIFICA QUE LA EDAD SEA UN INT 
+while verificacion_edad == True:
+    try:
+        edad = int(input("Ingrese su edad: ")) 
+        if edad <= 0:
+            print("La edad debe ser mayor a cero" ) 
+        else:
+            verificacion_edad = False
+    except:
+        print("La edad no puede ser una letra, porfavor ingrese un numero ")
+
+#VERIFICA QUE EL TRAMO SEA LO QUE SE NECESITA
+fa_tramo = True
+while fa_tramo == True:
+    tramo = input("Ingrese el tramo al que pertenezca (A/B/C/D): ").upper()
+    if tramo == "A" or tramo == "B" or tramo == "C" or tramo == "D":
+        fa_tramo = False
+    else: 
+        print("El tramo debe ser (A/B/C/D)")
+#VALORES BASES DE LOS SERVICIOS
+vb_medicamento = 60000
+vb_despacho    = 8000
+
+#descuentos
+
+d_medicamento_final = 0
+d_despacho_final = 0
+
+# VERIFICA LOS TRAMOS PARA RESPECTIVOS DESCUENTOS
+if edad <= 30 and tramo == "A" or tramo == "B":
+    d_medicamento_final = vb_medicamento* 0.18
+    d_despacho_final = vb_despacho * 0.10
+
+elif edad <=30 and tramo == "C" or tramo == "D":
+    d_medicamento_final = vb_medicamento * 0.12
+
+elif edad >= 31 and edad <= 60 and tramo == "A" or tramo == "B":
+    d_medicamento_final = vb_medicamento * 0.12
+    d_despacho_final = vb_despacho * 0.10
+
+elif edad >= 31 and edad <= 60 and tramo == "C" or tramo == "D":
+    d_medicamento_final = vb_medicamento * 0.08
+
+#VERIFICA EDAD PARA DESCUENTO ADICIONAL
+if edad >= 55 and edad <= 60: 
+    d_despacho_final == vb_despacho * 0.05
+
+#valores finales 
+vf_medicamento = vb_medicamento - d_medicamento_final
+vf_despacho = vb_despacho - d_despacho_final
+valor_total = vf_despacho + vf_medicamento
+
+#MUESTRA LOS DATOS EN PANTALA
+print(f"su edad es: {edad}")
+print(f"El tramo al que pertenece es : {tramo}")
+print(f"El valor del medicamento es: ${vf_medicamento}")
+print(f"El vaor del despacho es: ${vf_despacho}")
+print(f"El valor total es: ${valor_total}")
