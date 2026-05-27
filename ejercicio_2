@@ -1,0 +1,60 @@
+from random import randint
+
+
+
+limite_inferior = int(input("ingrese el limite inferior"))
+limite_superior = int(input("ingrese el limite superior"))
+
+if limite_inferior >= limite_superior:
+    print("Error: el limite inferior no puede ser superior al limite superior")
+else:
+    print("El rango es correcto")
+
+    numero = randint(limite_inferior, limite_superior)
+    
+    if numero %2 != 0:
+        if numero +1 <= limite_superior:
+            numero_final = numero +1
+        else:
+            numero_final = numero -1
+    else:
+        numero_final = numero
+    
+    intentos = 1
+    adivino  = False
+
+    intento1 = 0
+    intento2 = 0
+
+    while intentos <= 3 and adivino == False:
+        intento = int(input(f"intento {intentos}: "))
+        if intento == numero_final:
+            print("Felicitaciones, pudiste adivinar el numero.")
+            adivino = True 
+        else:
+            if intento < numero_final:
+                print("El numero es mayor")
+            else:
+                print("El numero es menor ")
+        if intentos == 1:
+            intento1 = intento
+        elif intentos == 2:
+            intento2 = intento
+            distancia_1 = abs(numero_final - intento1)
+            distancia_2 = abs(numero_final - intento2)
+
+            print("Te dare una pista")
+
+            if distancia_1 < distancia_2:
+                print(f"El numero es mas cercano al {intento1} que al {intento2}")
+            elif distancia_2 < distancia_1:
+                print(f"El numero es mas cercano al {intento2 } que al {intento1}")
+
+            else:
+                print("Ambos intentos estan igual de cercas")
+
+        intentos += 1 
+    
+    if adivino == False:
+        print("Perdiste.")
+        print(f"El numero era: {numero_final}")
